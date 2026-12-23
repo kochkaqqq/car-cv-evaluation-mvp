@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#151412">
+    <title>CarEvaluation — Оценка повреждений</title>
+    <link rel="stylesheet" href="app.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="page-width topbar-inner">
+            <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">CE</span>CarEvaluation</a>
+            <a class="api-link" href="swagger/">Swagger <span aria-hidden="true">↗</span></a>
+        </div>
+    </header>
+
+    <main class="page-width">
+        <div class="intro">
+            <h1>Оценка повреждений</h1>
+            <p>Загрузите фото автомобиля, чтобы сравнить результаты моделей.</p>
+        </div>
+
+        <div class="workspace">
+            <form class="panel" id="upload-form">
+                <h2>Фотография</h2>
+                <div class="preview" id="preview" hidden>
+                    <img id="photo-preview" alt="Загруженное фото автомобиля">
+                    <canvas id="overlay" aria-hidden="true"></canvas>
+                </div>
+                <div class="overlay-control" id="overlay-control" hidden>
+                    <label for="overlay-mode">Разметка</label>
+                    <select id="overlay-mode">
+                        <option value="none">Исходное фото</option>
+                        <option value="car">Область автомобиля</option>
+                        <option value="YOLO-seg">Контуры YOLO-seg</option>
+                        <option value="YOLOE">Контуры YOLOE</option>
+                    </select>
+                </div>
+
+                <label class="picker" id="picker">
+                    <input type="file" id="photo" name="photo" accept=".jpg,.jpeg,.png,.webp" aria-describedby="photo-formats">
+                    <span class="upload-mark" aria-hidden="true">↑</span>
+                    <span id="picker-text">Выбрать фотографию</span>
+                    <small id="photo-formats">JPEG, PNG или WebP · до 20 МиБ</small>
+                </label>
+                <p class="file-name" id="file-name" hidden></p>
+                <button class="run" type="submit" id="run" disabled>Оценить фото</button>
+                <p class="notice" id="notice" role="alert" hidden></p>
+            </form>
+
+            <section class="panel" id="result-panel" aria-labelledby="results-title">
+                <h2 id="results-title">Результаты</h2>
+                <div class="placeholder" id="placeholder" role="status">
+                    <span class="result-mark" aria-hidden="true">≡</span>
+                    <p id="result-status">Здесь появятся результаты анализа.</p>
+                </div>
+                <div id="results" class="results" hidden></div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

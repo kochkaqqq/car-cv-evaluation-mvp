@@ -1,0 +1,6 @@
+bin/
+obj/
+uploads/
+__pycache__/
+.venv/
+.vs/

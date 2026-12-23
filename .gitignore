@@ -1,0 +1,8 @@
+/.venv/
+/code/
+/dataset/
+/models/
+/outputs/
+/tmp/
+/отчет/
+/Описание пайплайна.pdf
