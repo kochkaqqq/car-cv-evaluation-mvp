@@ -46,4 +46,4 @@ dotnet run --project src/Web --no-launch-profile -- --urls http://localhost:5000
 3. **CLIP и SigLIP 2** независимо оценивают серьёзность и типы повреждений с помощью текстовых описаний. Типы с оценкой от 60% попадают в список `flags` соответствующей модели.
 4. **ASP.NET Core** получает JSON от скрипта и отдаёт имя сохранённого файла и результаты моделей. Скрипт запускается на каждый запрос и использует CUDA при её доступности в PyTorch или CPU.
 
-Решение [`src/CarEvaluation.sln`](src/CarEvaluation.sln) состоит из `Domain` с моделями результата, `Application` со сценарием оценки, `Infrastructure` с сохранением фото и запуском Python и `Web` со страницей, API и Swagger. Структура основана на [шаблоне Clean Architecture Джейсона Тейлора](https://github.com/jasontaylordev/CleanArchitecture/tree/main/src).
+Решение [`src/CarEvaluation.sln`](src/CarEvaluation.sln) состоит из `Domain` с моделями результата, `Application` со сценарием оценки, `Infrastructure` с сохранением фото и запуском Python и `Web` со страницей, API и Swagger.
